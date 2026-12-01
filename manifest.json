@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 16,
+  "schemaVersion": 18,
   "id": "claude-code",
   "name": "Claude Code",
   "description": "Uses your Claude plan. Image generation needs an OpenAI or Gemini key, added next.",
@@ -215,6 +215,37 @@
             "pattern": "Current week \\(all models\\): (?P<used>\\d+(?:\\.\\d+)?)% used(?: · resets (?P<resets>[^(\\n]+?) \\()?",
             "minutes": 10080
           }
+        ]
+      }
+    },
+    "connect": {
+      "skills": {
+        "homeEnv": "CLAUDE_CONFIG_DIR",
+        "home": ".claude",
+        "directory": "skills"
+      },
+      "mcp": {
+        "add": [
+          "mcp",
+          "add",
+          "--scope",
+          "user",
+          "{name}",
+          "--",
+          "{program}",
+          "mcp"
+        ],
+        "remove": [
+          "mcp",
+          "remove",
+          "--scope",
+          "user",
+          "{name}"
+        ],
+        "get": [
+          "mcp",
+          "get",
+          "{name}"
         ]
       }
     }
