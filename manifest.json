@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 18,
+  "schemaVersion": 19,
   "id": "claude-code",
   "name": "Claude Code",
   "description": "Uses your Claude plan. Image generation needs an OpenAI or Gemini key, added next.",
@@ -152,7 +152,14 @@
         "result": {
           "source": "stdoutLastLine",
           "pointer": "/structured_output",
-          "errorPointer": "/is_error"
+          "errorPointer": "/is_error",
+          "errorMessagePointer": "/result",
+          "creatorErrors": [
+            {
+              "contains": "Not logged in",
+              "reason": "signedOut"
+            }
+          ]
         },
         "ephemeralArgs": [
           "--no-session-persistence"
