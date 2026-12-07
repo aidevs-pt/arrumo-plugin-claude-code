@@ -29,7 +29,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: aidevs-pt/arrumo-plugin-sdk
-          ref: 4572fcde8f1bf55da9091471b89825fd5c546f19
+          ref: 960e135f4f0bdb705e675920ef09facfbf33f859
           path: plugin-sdk
           token: ${{ secrets.ARRUMO_REPOS_TOKEN || github.token }}
           persist-credentials: false
