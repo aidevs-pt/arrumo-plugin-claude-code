@@ -26,6 +26,16 @@ workspace. CI checks the manifest, icon and translations on
 every push. The [Plugin SDK reference](https://www.aidevs.pt/tools/arrumo/docs/developer/sdk) documents every manifest field and
 adapter schema.
 
+`tests/stand-in` holds a stand-in for the agent's program, which Arrumo uses to check its packaged
+builds without an account. It takes the arguments `manifest.json` gives the real program and
+answers where the manifest tells Arrumo to look; what it answers comes from the program named in
+`ARRUMO_STAND_IN_ANSWERS`. It is not part of the plugin package. When you change how the manifest
+runs the agent or reads its answer, change the stand-in with it:
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
 ## Guidelines
 
 - **Keep provider-specific behaviour in this plugin**, through the Plugin SDK contracts.
