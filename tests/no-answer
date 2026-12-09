@@ -1,0 +1,6 @@
+#!/usr/bin/env python3
+"""An answering program that has no answer, for the tests here."""
+import sys
+
+print("The scenario has no answer for this question", file=sys.stderr)
+sys.exit(1)

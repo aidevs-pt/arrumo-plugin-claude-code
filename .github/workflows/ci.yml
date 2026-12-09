@@ -64,3 +64,6 @@ jobs:
           print("\n".join(problems) or "Plugin checks passed.")
           sys.exit(1 if problems else 0)
           PY
+      # The stand-in must follow the manifest: it is what Arrumo's packaged builds are checked with.
+      - name: Check the agent's stand-in against the manifest
+        run: python3 -m unittest discover -s tests -v

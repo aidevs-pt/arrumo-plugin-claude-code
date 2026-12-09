@@ -1,0 +1,11 @@
+#!/usr/bin/env python3
+"""Answers the stand-in's question in the tests here: the schema's title, and the prompt it got."""
+import json
+import sys
+
+_, command, _, schema, _, output = sys.argv
+assert command == "answer"
+with open(schema, encoding="utf-8") as file:
+    title = json.load(file)["title"]
+with open(output, "w", encoding="utf-8") as file:
+    json.dump({"asked": title, "prompt": sys.stdin.read()}, file)
